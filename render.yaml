@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: watch-party
+    runtime: node
+    plan: free              # upgrade to "starter" if you want it to stay awake and skip cold starts
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      # Generated once by Render on first deploy, then kept in the dashboard
+      # (Settings -> Environment) and reused on every restart, so the host
+      # link below never changes on its own and is never written into any
+      # file you'd commit or share. It only lives in Render's environment.
+      - key: ADMIN_KEY
+        generateValue: true
+      # Optional: your own Cloudflare Realtime TURN credentials, so screen
+      # share / video calls work reliably across different networks. Leave
+      # unset to use the defaults already baked into server.js.
+      - key: CF_TURN_KEY_ID
+        sync: false
+      - key: CF_TURN_API_TOKEN
+        sync: false
+      # Optional: a Cloudflare R2 bucket for chat photos/videos/voice notes/
+      # files. Without these, everything shared in chat lives on this
+      # service's own disk, which the free plan wipes whenever it sleeps
+      # from inactivity - so anything shared mid-session could disappear
+      # early. With them set, each finished upload is pushed to R2 right
+      # away and the local copy is deleted, so the free plan's disk being
+      # wiped no longer matters. See DEPLOY.md for how to create these.
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET
+        sync: false
+    # No persistent disk here on purpose, so this runs on the free plan.
+    # That only affects the *movie itself* the host loads (chat media is
+    # covered by R2 above): loading it from a direct video URL needs no
+    # storage at all and works great here. If you'd rather host a raw movie
+    # file on the service itself, see the "Persistent Disk" note in
+    # DEPLOY.md - that needs the paid Starter plan.
