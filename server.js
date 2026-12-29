@@ -34,6 +34,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 // Movies live under DATA_DIR, not necessarily inside ./public, so they get
 // their own static route at the same /videos/... URLs either way.
 app.use('/videos', express.static(VIDEOS_DIR));
+require('./r2-movie')(app, VIDEOS_DIR);
 
 // ---------- Animated emoji (Google Noto Animated Emoji, CC BY 4.0) ----------
 //
