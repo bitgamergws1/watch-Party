@@ -15,7 +15,7 @@ services:
         generateValue: true
       # Optional: your own Cloudflare Realtime TURN credentials, so screen
       # share / video calls work reliably across different networks. Leave
-      # unset to use the defaults already baked into server.js.
+      # unset to use the free public relay.
       - key: CF_TURN_KEY_ID
         sync: false
       - key: CF_TURN_API_TOKEN

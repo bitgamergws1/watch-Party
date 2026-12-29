@@ -1,12 +1,6 @@
 # Deploying to Render
 
-> **Before you push anything to GitHub:** `server.js` has a real Cloudflare
-> TURN API token baked in as a default (from an earlier request). That's
-> fine for running it locally, but if this repo is **public**, that token is
-> public too. Either make the GitHub repo **private**, or delete the two
-> baked-in values in `server.js` (search for `CF_TURN_KEY_ID` /
-> `CF_TURN_API_TOKEN`) and set them only as Render environment variables
-> instead (see step 5) — Render's env vars are never visible in your repo.
+> Keep every key in Render's Environment tab, never in the code.
 
 ## 1. Get the code onto Render
 Push `server.js`, `public/index.html`, `package.json`, `render.yaml` and
@@ -114,14 +108,8 @@ R2's free tier (10 GB storage, generous request allowance) is plenty for
 chat attachments, which are meant to be temporary regardless.
 
 ## 6. Screen share / video calls across different networks
-`server.js` has Cloudflare TURN credentials baked in as a working default,
-so this needs no setup to function. But if your repo is public (see the
-warning at the top of this file), set `CF_TURN_KEY_ID` and
-`CF_TURN_API_TOKEN` in Render's Environment tab instead, and delete the
-baked-in values from `server.js` before pushing — env vars override the
-file either way, so setting them here works even before you've cleaned up
-the file, but removing the file's copy is what actually stops it being
-public.
+Set `CF_TURN_KEY_ID` and `CF_TURN_API_TOKEN` in Render's Environment tab to use
+Cloudflare TURN. Without them the free public relay is used.
 
 ## 7. Redeploying after code changes
 Push to your repo's default branch — Render redeploys automatically. Your

@@ -233,7 +233,7 @@ function runHLSConversion(filename, originalPath, hlsDir, playlistPath, playlist
 // plus a free public TURN relay (fine for voice and a few faces, but shared
 // and rate-limited). For steady HD screen sharing across networks, give it
 // your own relay through ONE of these environment variables:
-//   CF_TURN_KEY_ID + CF_TURN_API_TOKEN      Cloudflare Realtime TURN (already filled in below)
+//   CF_TURN_KEY_ID + CF_TURN_API_TOKEN      Cloudflare Realtime TURN 
 //   METERED_DOMAIN + METERED_API_KEY        Metered.ca (free plan)
 //   TURN_URLS [+ TURN_SECRET]               your own coturn (secret = "use-auth-secret")
 //   TURN_URLS + TURN_USERNAME + TURN_CREDENTIAL   any TURN with a fixed login
@@ -245,10 +245,10 @@ const OPEN_RELAY = {
   credential: 'openrelayproject',
 };
 // Cloudflare Realtime TURN. These stay on the server (this file is never sent to
-// browsers; only the short-lived login Cloudflare hands back is). Environment
-// variables override them, and an empty CF_TURN_KEY_ID switches Cloudflare off.
-const CF_TURN_KEY_ID = process.env.CF_TURN_KEY_ID !== undefined ? process.env.CF_TURN_KEY_ID : '1dc203db45493daea74228f1ba34f315';
-const CF_TURN_API_TOKEN = process.env.CF_TURN_API_TOKEN !== undefined ? process.env.CF_TURN_API_TOKEN : '4b4ac47336672d85f60a2119e95a9374966f5fd35b3015ecf221dc254e502e2d';
+// browsers; only the short-lived login Cloudflare hands back is). Both come
+// only from environment variables; leave them unset to skip Cloudflare.
+const CF_TURN_KEY_ID = process.env.CF_TURN_KEY_ID || '';
+const CF_TURN_API_TOKEN = process.env.CF_TURN_API_TOKEN || '';
 const splitList = (v) => String(v || '').split(',').map((x) => x.trim()).filter(Boolean);
 let iceCache = { at: 0, value: null, mode: '' };
 
