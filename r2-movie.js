@@ -48,7 +48,16 @@ module.exports = function r2Movie(app, videosDir) {
   app.get('/r2-movie/:filename', async (req, res) => {
     const name = req.params.filename;
     if (!valid(name)) return res.sendStatus(404);
-    const url = await getSignedUrl(r2, new GetObjectCommand({ Bucket, Key: keyFor(name) }), { expiresIn: 12 * 3600 });
+    // a file named .mkv can really be an MP4 inside: label it by its content
+    let type;
+    try {
+      const head = await r2.send(new GetObjectCommand({ Bucket, Key: keyFor(name), Range: 'bytes=0-11' }));
+      const bytes = Buffer.from(await head.Body.transformToByteArray());
+      if (bytes.toString('latin1', 4, 8) === 'ftyp') type = 'video/mp4';
+    } catch (err) {
+      console.warn(`R2 movie type check failed for ${name}: ${err.name}`);
+    }
+    const url = await getSignedUrl(r2, new GetObjectCommand({ Bucket, Key: keyFor(name), ResponseContentType: type }), { expiresIn: 12 * 3600 });
     res.set('Cache-Control', 'no-store').redirect(302, url);
   });
   console.log(`R2 movies: on (bucket "${Bucket}")`);
