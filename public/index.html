@@ -5261,7 +5261,7 @@
     jumpLatestBtn.classList.remove('show');
     if (src.endsWith('.m3u8')) {
       if (window.Hls && Hls.isSupported()) {
-        hls = new Hls({ liveSyncDurationCount: 3, maxBufferHole: 1 });
+        hls = new Hls({ startPosition: 0, liveSyncDurationCount: 3, maxBufferHole: 1 });
         hls.loadSource(src);
         hls.attachMedia(video);
 
